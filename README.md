@@ -9,7 +9,8 @@ It needs iOS 15 or later.
 Add the package to `Package.swift`, or in Xcode with File > Add Package Dependencies:
 
 ```swift
-.package(url: "https://github.com/NiccoloBargioni/ZTronSymbolsFrontEnt", branch: "main")
+// The repository ends in "End", the package in "Ent".
+.package(url: "https://github.com/NiccoloBargioni/ZTronSymbolsFrontEnd", branch: "main")
 ```
 
 ## Usage

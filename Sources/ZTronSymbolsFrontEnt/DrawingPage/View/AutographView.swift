@@ -4,10 +4,10 @@ import SwiftUI
 import ZTronTheme
 
 public struct AutographView<S: AnySuggestionModel & ObservableObject>: UIViewControllerRepresentable {
-    weak private var mediator: MSAMediator?
-    weak private var model: DrawingFragmentModel?
-    weak private var suggestionsModel: S?
-    private var theme: any ZTronTheme
+    private let mediator: MSAMediator
+    private let model: DrawingFragmentModel
+    private let suggestionsModel: S
+    private let theme: any ZTronTheme
     
     public init(
         mediator: MSAMediator,
@@ -22,19 +22,15 @@ public struct AutographView<S: AnySuggestionModel & ObservableObject>: UIViewCon
     }
     
     public func makeUIViewController(context: Context) -> AutographViewController<S> {
-        guard let mediator = self.mediator else { fatalError() }
-        guard let fragmentModel = self.model else { fatalError() }
-        guard let suggestionsModel = self.suggestionsModel else { fatalError() }
-        
         return AutographViewController(
-            mediator: mediator,
-            fragmentModel: fragmentModel,
-            suggestionsModel: suggestionsModel,
+            mediator: self.mediator,
+            fragmentModel: self.model,
+            suggestionsModel: self.suggestionsModel,
             theme: self.theme
         )
     }
     
     public func updateUIViewController(_ uiViewController: AutographViewController<S>, context: Context) {
-        
+        uiViewController.apply(theme: self.theme)
     }
 }

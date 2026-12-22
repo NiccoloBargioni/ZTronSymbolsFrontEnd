@@ -24,7 +24,10 @@ public final class DrawingPageDelegate: MSAInteractionsManager, @unchecked Senda
         guard let owner = self.owner else { return }
         
         if let fragment = args.getSource() as? DrawingFragmentModel {
-            owner.isUndoButtonDisabled = fragment.strokes.count <= 0
+            // `@Published` announces every assignment, even one that changes nothing.
+            if owner.isUndoButtonDisabled != fragment.strokes.isEmpty {
+                owner.isUndoButtonDisabled = fragment.strokes.isEmpty
+            }
         }
     }
     

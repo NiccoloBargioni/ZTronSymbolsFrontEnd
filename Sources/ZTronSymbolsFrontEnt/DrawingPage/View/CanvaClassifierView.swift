@@ -1,34 +1,34 @@
 import SwiftUI
 import ZTronObservation
 import ZTronSymbolsClassifier
-import Combine
 import ZTronTheme
 
+/// A canvas that suggests which symbol the user drew.
+///
+/// It needs a `ZTronThemeProvider` in the environment, and models that outlive it. Keep the models in an object that publishes nothing: with a `@StateObject`
+/// for each of them, the view that owns them is evaluated again whenever the suggestions change, together with everything else in it.
 public struct CanvaClassifierView<
     S: AnySuggestionModel & ObservableObject,
     V: View
 >: View {
     @ObservedObject private var pageModel: DrawingPageModel
-    @ObservedObject private var fragmentModel: DrawingFragmentModel
     @ObservedObject private var suggestionsModel: S
+    private let fragmentModel: DrawingFragmentModel
     private let mediator: MSAMediator
     
-    @State private var suggestions: [Score<S.H>] = []
-    private var viewForSuggestion: ((Score<S.H>) -> V)? = nil
+    private var viewForSuggestion: ((Score<S.H>) -> V)
     private var onSuggestionAcceptedAction: ((Score<S.H>) -> Void)? = nil
     private var limitSuggestions: Int? = nil
     
     private let trainingSet: [S.H: [Strokes]]
     private var shouldClearOnSuggestionAccepted: Bool = false
-
-    private let precisions: [S.H: Double] = [:]
     
     @State private var suggestionsThatNeedDisambiguation: [Score<S.H>] = .init()
     @State private var showDisambiguationToast: Bool = false
     
-    internal let sendClearPublisher: PassthroughSubject<Void, Never> = .init()
     @EnvironmentObject private var themeProvider: ZTronThemeProvider
     
+    /// - Parameter trainingSet: Drawings of each symbol that went through `sanitize()` once, like `UppercaseAlphabetTraining.trainingData`.
     public init(
         mediator: MSAMediator,
         trainingSet: [S.H: [Strokes]],
@@ -38,8 +38,8 @@ public struct CanvaClassifierView<
         @ViewBuilder viewForSuggestion: @escaping (Score<S.H>) -> V
     ) {
         self._pageModel = ObservedObject(wrappedValue: pageModel)
-        self._fragmentModel = ObservedObject(wrappedValue: fragmentModel)
         self._suggestionsModel = ObservedObject(wrappedValue: suggestionsModel)
+        self.fragmentModel = fragmentModel
         self.viewForSuggestion = viewForSuggestion
         self.trainingSet = trainingSet
         self.mediator = mediator
@@ -47,40 +47,19 @@ public struct CanvaClassifierView<
     
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            AutographView(
-                mediator: self.mediator,
-                fragmentModel: self.fragmentModel,
-                suggestionsModel: self.suggestionsModel,
-                theme: self.themeProvider.getTheme()
-            )
-            .overlay(alignment: .bottom) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .center, spacing: 18) {
-                        if self.suggestionsModel.getSuggestions().count > 0 {
-                            ForEach(
-                                self.suggestions
-                                    .prefix(max(0, min(self.suggestions.count, self.limitSuggestions ?? self.suggestions.count))),
-                                id: \.self
-                            ) { suggestion in
-                                Button {
-                                    self.onSuggestionAcceptedAction?(suggestion)
-                                } label: {
-                                    if let viewForSuggestion = viewForSuggestion {
-                                        viewForSuggestion(suggestion)
-                                    } else {
-                                        Text("\(String(describing: suggestion.id))")
-                                    }
-                                }
-                                .tint(.primary)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
+            // The colour takes all the space on offer, and the canvas gets the same. A view controller alone would leave its size to the version of iOS.
+            Color.clear
+                .overlay(
+                    AutographView(
+                        mediator: self.mediator,
+                        fragmentModel: self.fragmentModel,
+                        suggestionsModel: self.suggestionsModel,
+                        theme: self.themeProvider.getTheme()
+                    )
+                )
+                .overlay(alignment: .bottom) {
+                    self.suggestions
                 }
-            }
-            .onChange(of: self.suggestionsModel.getSuggestions()) { newSuggestionsSet in
-                self.suggestions = newSuggestionsSet
-            }
             
             HStack(alignment: .center, spacing: 0) {
                 Button {
@@ -104,58 +83,71 @@ public struct CanvaClassifierView<
         }
         .task {
             self.suggestionsModel.onSuggestionAccepted { score in
-                self.onSuggestionAcceptedAction?(score)
+                self.accept(score)
             }
             
             self.suggestionsModel.onDisambiguationNeeded { ambiguousSet in
-                self.suggestionsThatNeedDisambiguation = ambiguousSet
-            }
-        }
-        .task {
-            for symbol in self.trainingSet.keys {
-                for strokes in self.trainingSet[symbol]! {
-                    self.suggestionsModel.addTrainingPoint(
-                        example: strokes,
-                        class: symbol
-                    )
-                }
+                self.disambiguate(ambiguousSet)
             }
             
-            self.suggestionsModel.estimatePrecisions(trainingSet: self.trainingSet)
-        }
-        .onChange(of: self.suggestionsThatNeedDisambiguation) { newSet in
-            if newSet.count > 0 {
-                UINotificationFeedbackGenerator.playWarning()
-                
-                DispatchQueue.main.async {
-                    self.showDisambiguationToast = true
-                }
-            }
+            self.suggestionsModel.train(with: self.trainingSet)
         }
         .confirmationDialog(
             "Select suggestion that best fits",
             isPresented: self.$showDisambiguationToast
         ) {
             ForEach(self.suggestionsThatNeedDisambiguation, id: \.identifier) { suggestion in
-                Button("\(suggestion.identifier)") {
-                    self.onSuggestionAcceptedAction?(suggestion)
+                Button(String(describing: suggestion.identifier)) {
+                    self.accept(suggestion)
                 }
             }
         }
-        .onReceive(self.sendClearPublisher.receive(on: RunLoop.main)) { _ in
+    }
+    
+    private var suggestions: some View {
+        let suggestions = self.suggestionsModel.getSuggestions()
+        
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .center, spacing: 18) {
+                // Identified by symbol: the scores differ after each stroke, and new identities would mean new views.
+                ForEach(
+                    suggestions.prefix(max(0, self.limitSuggestions ?? suggestions.count)),
+                    id: \.identifier
+                ) { suggestion in
+                    Button {
+                        self.accept(suggestion)
+                    } label: {
+                        self.viewForSuggestion(suggestion)
+                    }
+                    .tint(.primary)
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+    
+    private func accept(_ suggestion: Score<S.H>) {
+        if self.shouldClearOnSuggestionAccepted {
             self.pageModel.sendClear()
+        }
+        
+        self.onSuggestionAcceptedAction?(suggestion)
+    }
+    
+    private func disambiguate(_ ambiguousSet: [Score<S.H>]) {
+        guard !ambiguousSet.isEmpty else { return }
+        
+        self.suggestionsThatNeedDisambiguation = ambiguousSet
+        UINotificationFeedbackGenerator.playWarning()
+        
+        DispatchQueue.main.async {
+            self.showDisambiguationToast = true
         }
     }
     
     public func onSuggestionAccepted(_ action: @escaping (Score<S.H>) -> Void) -> Self {
         var copy = self
-        copy.onSuggestionAcceptedAction = { (score: Score<S.H>) in 
-            if self.shouldClearOnSuggestionAccepted {
-                self.pageModel.sendClear()
-            }
-            
-            action(score)
-        }
+        copy.onSuggestionAcceptedAction = action
         return copy
     }
     
@@ -179,10 +171,3 @@ extension Score: @retroactive Identifiable {
         return self.identifier
     }
 }
-
-extension Score: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(self.id)
-    }
-}
-

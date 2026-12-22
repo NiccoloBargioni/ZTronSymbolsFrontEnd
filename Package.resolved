@@ -1,24 +1,6 @@
 {
-  "originHash" : "ba3d4eabe3e9f54fa58b7f61bd3955ef0bc759ae29ab80c33ec729ce1c5c3e13",
+  "originHash" : "0fcf0960d8bb80d4c305e70b57d992ac96495eaaac31054101bda1517c29c9e5",
   "pins" : [
-    {
-      "identity" : "swift-ui-autograph",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/NickTheFreak97/swift-ui-autograph",
-      "state" : {
-        "branch" : "main",
-        "revision" : "e4e3386092ad6b9d3591f7e180ed3b276d87e88c"
-      }
-    },
-    {
-      "identity" : "swift-ui-helpers",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/jensmoes/swift-ui-helpers",
-      "state" : {
-        "revision" : "7edab92c52747c0cc4ed1d52c2e46f2a77f9d045",
-        "version" : "0.0.3"
-      }
-    },
     {
       "identity" : "swiftgraph",
       "kind" : "remoteSourceControl",

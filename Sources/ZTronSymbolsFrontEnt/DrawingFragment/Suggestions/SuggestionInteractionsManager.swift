@@ -42,19 +42,23 @@ public final class SuggestionInteractionsManager: MSAInteractionsManager, @unche
     
     private final func updateIfNeeded(from fragmentModel: DrawingFragmentModel) -> Void {
         guard let owner = self.owner else { return }
-        guard fragmentModel.lastAction != .ready else { return }
         
-        let shouldUpdate = fragmentModel.strokes.reduce(true) { shouldUpdate, nextStroke in
-            return shouldUpdate && nextStroke.count > 1
-        }
-        
-        if shouldUpdate {
-            Task.detached(priority: .medium) {
-                owner.updateSuggestions(for: fragmentModel.strokes) {
-                    guard fragmentModel.lastAction == .strokingEnded else { return }
-                    owner.onStrokeEnded()
-                }
+        switch fragmentModel.lastAction {
+        case .ready:
+            break
+            
+        case .stroking:
+            owner.onStrokeBegan()
+            
+        case .strokingEnded:
+            owner.updateSuggestions(for: fragmentModel.strokes) { [weak self, weak fragmentModel] in
+                // The next stroke may have begun in the meantime.
+                guard fragmentModel?.lastAction == .strokingEnded else { return }
+                self?.owner?.onStrokeEnded()
             }
+            
+        case .countChanged:
+            owner.updateSuggestions(for: fragmentModel.strokes, completion: nil)
         }
     }
 }

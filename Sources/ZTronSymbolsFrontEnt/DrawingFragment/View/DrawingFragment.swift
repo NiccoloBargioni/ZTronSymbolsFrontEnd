@@ -1,64 +1,32 @@
-import Autograph
 import SwiftUI
 import ZTronTheme
 
+/// A canvas to draw on with a finger.
 public struct DrawingFragment: View {
-    @ObservedObject private var fragmentModel: DrawingFragmentModel
+    private let fragmentModel: DrawingFragmentModel
     internal var didEndStroking: (() -> Void)?
     private var backgroundColor: Color
     
-    private var theme: any ZTronTheme
+    private let theme: any ZTronTheme
     
     public init(model: DrawingFragmentModel, theme: any ZTronTheme = ZTronThemeProvider.default()) {
-        self._fragmentModel = ObservedObject(wrappedValue: model)
+        self.fragmentModel = model
         self.theme = theme
         self.backgroundColor = Color(self.theme.erasedToAnyTheme(), value: \.visitedMaterial)
     }
     
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            
-            GeometryReader { geo in
-                Autograph(
-                    $fragmentModel.strokes,
-                    isActive: self.$fragmentModel.isActive,
-                    strokeColor: Color(self.theme.erasedToAnyTheme(), value: \.sunsetSky)
+        // The colour takes all the space on offer, and the canvas gets the same. A UIKit view alone would leave its size to the version of iOS.
+        self.backgroundColor
+            .overlay(
+                StrokeCanvas(
+                    model: self.fragmentModel,
+                    strokeColor: .fromTheme(self.theme.colorSet, color: \.sunsetSky),
+                    didEndStroking: self.didEndStroking
                 )
-                    .background(self.backgroundColor)
-                    .onAppear {
-                        fragmentModel.canvaSize = geo.size
-                    }
-                    .onChange(of: geo.size) { newSize in
-                        fragmentModel.canvaSize = newSize
-                    }
-                    .onChange(of: fragmentModel.isActive) { isNowActive in
-                        self.fragmentModel.lastAction = isNowActive ? .stroking : .strokingEnded
-                        self.fragmentModel.pushNotification()
-                        
-                        if !isNowActive {
-                            self.didEndStroking?()
-                            /*
-                            for stroke in self.fragmentModel.strokes {
-                                print("[")
-                                for point in stroke {
-                                    print("(x: \(point.x), y: \(point.y)),")
-                                }
-                                print("],")
-                            }*/
-                        }
-                    }
-                    .onChange(of: fragmentModel.strokes.count) { _ in
-                        self.fragmentModel.lastAction = .countChanged
-                        self.fragmentModel.pushNotification()
-                    }
-            }
-        }
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarTitle("Canvas Classifier")
+            )
     }
-
-    
 }
 
 

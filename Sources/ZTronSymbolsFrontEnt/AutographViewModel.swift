@@ -27,7 +27,14 @@ public class AutographViewModel<S: AnySuggestionModel & ObservableObject>: MSAIn
         
         if let drawingPage = args.getSource() as? DrawingPageModel {
             if drawingPage.lastAction == .save {
-                owner.save()
+                let canvas: any AutographSaving = owner
+                
+                // Notifications arrive on the thread that sends them. On the main one, save before anything else can change the drawing.
+                if Thread.isMainThread {
+                    MainActor.assumeIsolated { canvas.save() }
+                } else {
+                    DispatchQueue.main.async { canvas.save() }
+                }
             }
         }
     }

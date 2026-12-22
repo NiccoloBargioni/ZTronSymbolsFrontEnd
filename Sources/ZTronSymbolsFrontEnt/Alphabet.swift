@@ -1,6 +1,6 @@
 import Foundation
 
-public enum Alphabet: String, Hashable {
+public enum Alphabet: String, Hashable, Sendable {
     case A = "A"
     case B = "B"
     case C = "C"

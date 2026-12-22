@@ -1,15 +1,20 @@
 import UIKit
-import Autograph
 import SwiftUI
 import ZTronObservation
 import ZTronTheme
 
-public final class AutographViewController<S: AnySuggestionModel & ObservableObject>: UIViewController, Component {
-    public var id: String = "Autograph ViewController"
+/// An `AutographViewController`, whatever its suggestions come from.
+@MainActor internal protocol AutographSaving: AnyObject, Sendable {
+    func save()
+}
+
+public final class AutographViewController<S: AnySuggestionModel & ObservableObject>: UIViewController, Component, AutographSaving {
+    nonisolated(unsafe) public var id: String = "Autograph ViewController"
     
-    @InteractionsManaging(setupOr: .replace, detachOr: .fail) private var interactionsManager: (any MSAInteractionsManager)? = nil
+    /// The object behind `@InteractionsManaging`. The property wrapper itself would tie the delegate to the main actor, and `Component` doesn't allow that.
+    nonisolated(unsafe) private let interactionsManager = InteractionsManaging(wrappedValue: nil, setupOr: .replace, detachOr: .fail)
     
-    private var hostedController: UIHostingController<DrawingFragment>
+    private let canvas: StrokeCanvasView
     
     public init(
         mediator: MSAMediator,
@@ -17,58 +22,24 @@ public final class AutographViewController<S: AnySuggestionModel & ObservableObj
         suggestionsModel: S,
         theme: any ZTronTheme
     ) {
-        self.hostedController = UIHostingController<DrawingFragment>(
-            rootView: DrawingFragment(model: fragmentModel, theme: theme)
-        )
+        self.canvas = StrokeCanvasView(model: fragmentModel)
         
         super.init(nibName: nil, bundle: nil)
-        self.interactionsManager = AutographViewModel(owner: self, mediator: mediator)
-
+        self.apply(theme: theme)
+        self.interactionsManager.wrappedValue = AutographViewModel(owner: self, mediator: mediator)
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
-    public override func viewDidLoad() {
-        super.viewDidLoad()
-        
-        self.hostedController.rootView.didEndStroking = {
-            // self.save()
-        }
-        
-        self.view.addSubview(self.hostedController.view)
-        
-        if #available(iOS 16, *) {
-            self.hostedController.sizingOptions = .intrinsicContentSize
-        }
-        
-        self.hostedController.view.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            self.hostedController.view.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor),
-            self.hostedController.view.rightAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.rightAnchor),
-            self.hostedController.view.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor),
-            self.hostedController.view.leftAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.leftAnchor)
-        ])
-        
-        self.hostedController.willMove(toParent: self)
-        self.addChild(self.hostedController)
-        self.hostedController.didMove(toParent: self)
+    public override func loadView() {
+        self.view = self.canvas
     }
     
-    override public func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        self.hostedController.view.invalidateIntrinsicContentSize()
-    }
-    
-    override public func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
-        super.viewWillTransition(to: size, with: coordinator)
-        
-        coordinator.animate { _ in
-            
-        } completion: { _ in
-            self.hostedController.view.invalidateIntrinsicContentSize()
-        }
+    internal func apply(theme: any ZTronTheme) {
+        self.canvas.backgroundColor = .fromTheme(theme.colorSet, color: \.visitedMaterial)
+        self.canvas.strokeColor = .fromTheme(theme.colorSet, color: \.sunsetSky)
     }
     
     public func save() {
@@ -76,7 +47,7 @@ public final class AutographViewController<S: AnySuggestionModel & ObservableObj
         UIGraphicsBeginImageContext(self.view.bounds.size)
 
         if let context = UIGraphicsGetCurrentContext() {
-            self.hostedController.view.layer.render(in: context)
+            self.view.layer.render(in: context)
             
             let image = UIGraphicsGetImageFromCurrentImageContext()
             UIGraphicsEndImageContext()
@@ -87,21 +58,21 @@ public final class AutographViewController<S: AnySuggestionModel & ObservableObj
         }
     }
     
-    public func getDelegate() -> (any ZTronObservation.InteractionsManager)? {
-        return self.interactionsManager
+    nonisolated public func getDelegate() -> (any ZTronObservation.InteractionsManager)? {
+        return self.interactionsManager.wrappedValue
     }
 
-    public func setDelegate(_ interactionsManager: (any ZTronObservation.InteractionsManager)?) {
+    nonisolated public func setDelegate(_ interactionsManager: (any ZTronObservation.InteractionsManager)?) {
         guard let manager = interactionsManager as? any MSAInteractionsManager else {
             if interactionsManager != nil {
                 fatalError("Expected interactions manager of type \(String(describing: MSAInteractionsManager.self))")
             } else {
-                self.interactionsManager = nil
+                self.interactionsManager.wrappedValue = nil
                 return
             }
         }
         
-        self.interactionsManager = manager
+        self.interactionsManager.wrappedValue = manager
     }
 
 }

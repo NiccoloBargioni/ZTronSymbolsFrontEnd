@@ -7,7 +7,11 @@ public final class DrawingPageModel: ObservableObject, Component {
     @Published internal var isUndoButtonDisabled: Bool = true
     
     @InteractionsManaging(setupOr: .replace, detachOr: .fail) private var delegate: (any MSAInteractionsManager)? = nil
+    
+    public init() {
         
+    }
+    
     public func getDelegate() -> (any ZTronObservation.InteractionsManager)? {
         return self.delegate
     }

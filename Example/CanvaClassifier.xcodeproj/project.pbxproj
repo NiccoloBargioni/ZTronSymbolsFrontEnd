@@ -8,18 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		84459A032DDCBAB400073761 /* ZTronObservation in Frameworks */ = {isa = PBXBuildFile; productRef = 84459A022DDCBAB400073761 /* ZTronObservation */; };
-		84459A062DDCBAF600073761 /* Autograph in Frameworks */ = {isa = PBXBuildFile; productRef = 84459A052DDCBAF600073761 /* Autograph */; };
-		84459A0F2DDCBB6100073761 /* ZTronSymbolsClassifier in Frameworks */ = {isa = PBXBuildFile; productRef = 84459A0E2DDCBB6100073761 /* ZTronSymbolsClassifier */; };
+		84F0A1032EF9A00100C0DE01 /* ZTronSymbolsFrontEnt in Frameworks */ = {isa = PBXBuildFile; productRef = 84F0A1022EF9A00100C0DE01 /* ZTronSymbolsFrontEnt */; };
+		84F0A2032EF9A00100C0DE01 /* ZTronTheme in Frameworks */ = {isa = PBXBuildFile; productRef = 84F0A2022EF9A00100C0DE01 /* ZTronTheme */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		84A4EEE22D3FFC5E00DB6C25 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 84A4EEC92D3FFC5D00DB6C25 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 84A4EED02D3FFC5D00DB6C25;
-			remoteInfo = CanvaClassifier;
-		};
 		84A4EEEC2D3FFC5E00DB6C25 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 84A4EEC92D3FFC5D00DB6C25 /* Project object */;
@@ -31,7 +24,6 @@
 
 /* Begin PBXFileReference section */
 		84A4EED12D3FFC5D00DB6C25 /* CanvaClassifier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CanvaClassifier.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		84A4EEE12D3FFC5E00DB6C25 /* CanvaClassifierTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvaClassifierTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		84A4EEEB2D3FFC5E00DB6C25 /* CanvaClassifierUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvaClassifierUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -39,11 +31,6 @@
 		84A4EED32D3FFC5D00DB6C25 /* CanvaClassifier */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CanvaClassifier;
-			sourceTree = "<group>";
-		};
-		84A4EEE42D3FFC5E00DB6C25 /* CanvaClassifierTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CanvaClassifierTests;
 			sourceTree = "<group>";
 		};
 		84A4EEEE2D3FFC5E00DB6C25 /* CanvaClassifierUITests */ = {
@@ -58,16 +45,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				84459A062DDCBAF600073761 /* Autograph in Frameworks */,
+				84F0A1032EF9A00100C0DE01 /* ZTronSymbolsFrontEnt in Frameworks */,
 				84459A032DDCBAB400073761 /* ZTronObservation in Frameworks */,
-				84459A0F2DDCBB6100073761 /* ZTronSymbolsClassifier in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		84A4EEDE2D3FFC5E00DB6C25 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				84F0A2032EF9A00100C0DE01 /* ZTronTheme in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,7 +65,6 @@
 			isa = PBXGroup;
 			children = (
 				84A4EED32D3FFC5D00DB6C25 /* CanvaClassifier */,
-				84A4EEE42D3FFC5E00DB6C25 /* CanvaClassifierTests */,
 				84A4EEEE2D3FFC5E00DB6C25 /* CanvaClassifierUITests */,
 				84A4EED22D3FFC5D00DB6C25 /* Products */,
 			);
@@ -95,7 +74,6 @@
 			isa = PBXGroup;
 			children = (
 				84A4EED12D3FFC5D00DB6C25 /* CanvaClassifier.app */,
-				84A4EEE12D3FFC5E00DB6C25 /* CanvaClassifierTests.xctest */,
 				84A4EEEB2D3FFC5E00DB6C25 /* CanvaClassifierUITests.xctest */,
 			);
 			name = Products;
@@ -122,35 +100,12 @@
 			name = CanvaClassifier;
 			packageProductDependencies = (
 				84459A022DDCBAB400073761 /* ZTronObservation */,
-				84459A052DDCBAF600073761 /* Autograph */,
-				84459A0E2DDCBB6100073761 /* ZTronSymbolsClassifier */,
+				84F0A1022EF9A00100C0DE01 /* ZTronSymbolsFrontEnt */,
+				84F0A2022EF9A00100C0DE01 /* ZTronTheme */,
 			);
 			productName = CanvaClassifier;
 			productReference = 84A4EED12D3FFC5D00DB6C25 /* CanvaClassifier.app */;
 			productType = "com.apple.product-type.application";
-		};
-		84A4EEE02D3FFC5E00DB6C25 /* CanvaClassifierTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 84A4EEF82D3FFC5E00DB6C25 /* Build configuration list for PBXNativeTarget "CanvaClassifierTests" */;
-			buildPhases = (
-				84A4EEDD2D3FFC5E00DB6C25 /* Sources */,
-				84A4EEDE2D3FFC5E00DB6C25 /* Frameworks */,
-				84A4EEDF2D3FFC5E00DB6C25 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				84A4EEE32D3FFC5E00DB6C25 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				84A4EEE42D3FFC5E00DB6C25 /* CanvaClassifierTests */,
-			);
-			name = CanvaClassifierTests;
-			packageProductDependencies = (
-			);
-			productName = CanvaClassifierTests;
-			productReference = 84A4EEE12D3FFC5E00DB6C25 /* CanvaClassifierTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		84A4EEEA2D3FFC5E00DB6C25 /* CanvaClassifierUITests */ = {
 			isa = PBXNativeTarget;
@@ -188,10 +143,6 @@
 					84A4EED02D3FFC5D00DB6C25 = {
 						CreatedOnToolsVersion = 16.0;
 					};
-					84A4EEE02D3FFC5E00DB6C25 = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = 84A4EED02D3FFC5D00DB6C25;
-					};
 					84A4EEEA2D3FFC5E00DB6C25 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = 84A4EED02D3FFC5D00DB6C25;
@@ -209,8 +160,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				84459A012DDCBAB400073761 /* XCRemoteSwiftPackageReference "ZTronObservation" */,
-				84459A042DDCBAF600073761 /* XCRemoteSwiftPackageReference "swift-ui-autograph" */,
-				84459A0D2DDCBB6100073761 /* XCRemoteSwiftPackageReference "ZTronSymbolsClassifer" */,
+				84F0A1012EF9A00100C0DE01 /* XCLocalSwiftPackageReference ".." */,
+				84F0A2012EF9A00100C0DE01 /* XCRemoteSwiftPackageReference "ZTronTheme" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 84A4EED22D3FFC5D00DB6C25 /* Products */;
@@ -218,7 +169,6 @@
 			projectRoot = "";
 			targets = (
 				84A4EED02D3FFC5D00DB6C25 /* CanvaClassifier */,
-				84A4EEE02D3FFC5E00DB6C25 /* CanvaClassifierTests */,
 				84A4EEEA2D3FFC5E00DB6C25 /* CanvaClassifierUITests */,
 			);
 		};
@@ -226,13 +176,6 @@
 
 /* Begin PBXResourcesBuildPhase section */
 		84A4EECF2D3FFC5D00DB6C25 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		84A4EEDF2D3FFC5E00DB6C25 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -256,13 +199,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		84A4EEDD2D3FFC5E00DB6C25 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		84A4EEE72D3FFC5E00DB6C25 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -273,11 +209,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		84A4EEE32D3FFC5E00DB6C25 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 84A4EED02D3FFC5D00DB6C25 /* CanvaClassifier */;
-			targetProxy = 84A4EEE22D3FFC5E00DB6C25 /* PBXContainerItemProxy */;
-		};
 		84A4EEED2D3FFC5E00DB6C25 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 84A4EED02D3FFC5D00DB6C25 /* CanvaClassifier */;
@@ -463,44 +394,6 @@
 			};
 			name = Release;
 		};
-		84A4EEF92D3FFC5E00DB6C25 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = XR9245G3HG;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zombietron.CanvaClassifierTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CanvaClassifier.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CanvaClassifier";
-			};
-			name = Debug;
-		};
-		84A4EEFA2D3FFC5E00DB6C25 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = XR9245G3HG;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zombietron.CanvaClassifierTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CanvaClassifier.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CanvaClassifier";
-			};
-			name = Release;
-		};
 		84A4EEFC2D3FFC5E00DB6C25 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -556,15 +449,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		84A4EEF82D3FFC5E00DB6C25 /* Build configuration list for PBXNativeTarget "CanvaClassifierTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				84A4EEF92D3FFC5E00DB6C25 /* Debug */,
-				84A4EEFA2D3FFC5E00DB6C25 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		84A4EEFB2D3FFC5E00DB6C25 /* Build configuration list for PBXNativeTarget "CanvaClassifierUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -576,6 +460,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		84F0A1012EF9A00100C0DE01 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		84459A012DDCBAB400073761 /* XCRemoteSwiftPackageReference "ZTronObservation" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -585,17 +476,9 @@
 				kind = branch;
 			};
 		};
-		84459A042DDCBAF600073761 /* XCRemoteSwiftPackageReference "swift-ui-autograph" */ = {
+		84F0A2012EF9A00100C0DE01 /* XCRemoteSwiftPackageReference "ZTronTheme" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/NickTheFreak97/swift-ui-autograph";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-		84459A0D2DDCBB6100073761 /* XCRemoteSwiftPackageReference "ZTronSymbolsClassifer" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/NiccoloBargioni/ZTronSymbolsClassifer";
+			repositoryURL = "https://github.com/NiccoloBargioni/ZTronTheme";
 			requirement = {
 				branch = main;
 				kind = branch;
@@ -609,15 +492,14 @@
 			package = 84459A012DDCBAB400073761 /* XCRemoteSwiftPackageReference "ZTronObservation" */;
 			productName = ZTronObservation;
 		};
-		84459A052DDCBAF600073761 /* Autograph */ = {
+		84F0A1022EF9A00100C0DE01 /* ZTronSymbolsFrontEnt */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 84459A042DDCBAF600073761 /* XCRemoteSwiftPackageReference "swift-ui-autograph" */;
-			productName = Autograph;
+			productName = ZTronSymbolsFrontEnt;
 		};
-		84459A0E2DDCBB6100073761 /* ZTronSymbolsClassifier */ = {
+		84F0A2022EF9A00100C0DE01 /* ZTronTheme */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 84459A0D2DDCBB6100073761 /* XCRemoteSwiftPackageReference "ZTronSymbolsClassifer" */;
-			productName = ZTronSymbolsClassifier;
+			package = 84F0A2012EF9A00100C0DE01 /* XCRemoteSwiftPackageReference "ZTronTheme" */;
+			productName = ZTronTheme;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

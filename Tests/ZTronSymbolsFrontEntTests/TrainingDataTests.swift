@@ -1,6 +1,6 @@
 import QuartzCore
 import Testing
-@testable import CanvaClassifier
+@testable import ZTronSymbolsFrontEnt
 import ZTronSymbolsClassifier
 
 struct CanvaClassifierTests {

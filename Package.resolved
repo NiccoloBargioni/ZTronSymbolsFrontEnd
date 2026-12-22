@@ -1,5 +1,5 @@
 {
-  "originHash" : "48f7d8ab3fbf7fcceb827ed7bff62c9e2abe5d3fef3b19c5d5c2bedc9af0e725",
+  "originHash" : "ba3d4eabe3e9f54fa58b7f61bd3955ef0bc759ae29ab80c33ec729ce1c5c3e13",
   "pins" : [
     {
       "identity" : "swift-ui-autograph",
@@ -25,7 +25,7 @@
       "location" : "https://github.com/NickTheFreak97/SwiftGraph",
       "state" : {
         "branch" : "msa",
-        "revision" : "b239f9e24d5ab74108613cd1350cdd09262bbbd5"
+        "revision" : "fe474c30ec61b6be651a7f9a9701c964df0d6ee8"
       }
     },
     {
@@ -34,7 +34,7 @@
       "location" : "https://github.com/NiccoloBargioni/ZTronObservation",
       "state" : {
         "branch" : "main",
-        "revision" : "b7ebd46ae6207b64842712cad6ff08c00aaab6df"
+        "revision" : "469916e6863607907d565b4d3f9f0289aad6ab1a"
       }
     },
     {
@@ -43,7 +43,16 @@
       "location" : "https://github.com/NiccoloBargioni/ZTronSymbolsClassifer",
       "state" : {
         "branch" : "main",
-        "revision" : "d690f4369b58b81285b2f985c4bb640ad9384a89"
+        "revision" : "48f4e4ec5686f070fee1304a3562043fbe6caf5e"
+      }
+    },
+    {
+      "identity" : "ztrontheme",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/NiccoloBargioni/ZTronTheme",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4884001bde707cde88e1dd3ae9670cb8099e49e7"
       }
     }
   ],

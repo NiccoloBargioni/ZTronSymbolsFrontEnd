@@ -1,21 +1,24 @@
 import ZTronObservation
 import UIKit
 import SwiftUI
-
+import ZTronTheme
 
 public struct AutographView<S: AnySuggestionModel & ObservableObject>: UIViewControllerRepresentable {
     weak private var mediator: MSAMediator?
     weak private var model: DrawingFragmentModel?
     weak private var suggestionsModel: S?
+    private var theme: any ZTronTheme
     
     public init(
         mediator: MSAMediator,
         fragmentModel: DrawingFragmentModel,
-        suggestionsModel: S
+        suggestionsModel: S,
+        theme: any ZTronTheme = ZTronThemeProvider.default()
     ) {
         self.mediator = mediator
         self.model = fragmentModel
         self.suggestionsModel = suggestionsModel
+        self.theme = theme
     }
     
     public func makeUIViewController(context: Context) -> AutographViewController<S> {
@@ -26,7 +29,8 @@ public struct AutographView<S: AnySuggestionModel & ObservableObject>: UIViewCon
         return AutographViewController(
             mediator: mediator,
             fragmentModel: fragmentModel,
-            suggestionsModel: suggestionsModel
+            suggestionsModel: suggestionsModel,
+            theme: self.theme
         )
     }
     

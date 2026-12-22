@@ -3,14 +3,10 @@ import ZTronObservation
 
 public final class DrawingPageModel: ObservableObject, Component {
     public var id: String = "Drawing Page Model"
-    private(set) public var lastAction: CanvaAction = .ready
+    @Published private(set) public var lastAction: CanvaAction = .ready
     @Published internal var isUndoButtonDisabled: Bool = true
     
     @InteractionsManaging(setupOr: .replace, detachOr: .fail) private var delegate: (any MSAInteractionsManager)? = nil
-
-    public init(mediator: MSAMediator) {
-        self.delegate = DrawingPageDelegate(mediator: mediator, owner: self)
-    }
         
     public func getDelegate() -> (any ZTronObservation.InteractionsManager)? {
         return self.delegate

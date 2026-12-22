@@ -9,10 +9,14 @@ public final class DrawingFragmentModel: ObservableObject, Component {
     @Published internal var strokes: [[CGPoint]] = .init()
     @Published internal var canvaSize: CGSize = .zero
     @Published internal var isActive: Bool = false
-    @Published internal var lastAction: FragmentLastAction = .ready
+    @Published internal var lastAction: FragmentLastAction = .ready {
+        didSet {
+            self.pushNotification()
+        }
+    }
 
-    public init(mediator: MSAMediator) {
-        self.delegate = DrawingFragmentDelegate(mediator: mediator, owner: self)
+    public init() {
+    
     }
     
     public func getDelegate() -> (any ZTronObservation.InteractionsManager)? {
@@ -46,6 +50,8 @@ public final class DrawingFragmentModel: ObservableObject, Component {
         }
         
         self.strokes.removeAll()
+        self.lastAction = .countChanged
+        self.pushNotification()
     }
     
     
@@ -54,6 +60,9 @@ public final class DrawingFragmentModel: ObservableObject, Component {
             self.strokes[self.strokes.count - 1].removeAll()
             self.strokes = self.strokes.dropLast()
         }
+        
+        self.lastAction = .countChanged
+        self.pushNotification()
     }
 }
 

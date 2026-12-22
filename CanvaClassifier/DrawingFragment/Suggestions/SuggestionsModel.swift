@@ -19,7 +19,6 @@ public final class SuggestionsModel<H: Hashable>: ObservableObject, AnySuggestio
     private var onDisambiguationNeededAction: (([Score<H>]) -> Void)?
     
     public init(
-        mediator: MSAMediator,
         autoAssignToMostLikely: Bool = false,
         timeBeforeAutoassign: DispatchTimeInterval = .seconds(2),
         autoacceptMinPrecision: Double = 0.0,
@@ -29,7 +28,6 @@ public final class SuggestionsModel<H: Hashable>: ObservableObject, AnySuggestio
         self.timeBeforeAutoassign = timeBeforeAutoassign
         self.autoacceptMinPrecision = autoacceptMinPrecision
         self.autoacceptMinSeparation = autoAcceptMinSeparation
-        self.delegate = SuggestionInteractionsManager(owner: self, mediator: mediator)
     }
     
     public func setDelegate(_ interactionsManager: (any ZTronObservation.InteractionsManager)?) {

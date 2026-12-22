@@ -2,15 +2,16 @@ import SwiftUI
 import ZTronObservation
 import ZTronSymbolsClassifier
 import Combine
+import ZTronTheme
 
 public struct CanvaClassifierView<
     S: AnySuggestionModel & ObservableObject,
     V: View
 >: View {
-    private var mediator: MSAMediator = .init()
-    @StateObject private var pageModel: DrawingPageModel
-    @StateObject private var fragmentModel: DrawingFragmentModel
-    @StateObject private var suggestionsModel: S
+    @ObservedObject private var pageModel: DrawingPageModel
+    @ObservedObject private var fragmentModel: DrawingFragmentModel
+    @ObservedObject private var suggestionsModel: S
+    private let mediator: MSAMediator
     
     @State private var suggestions: [Score<S.H>] = []
     private var viewForSuggestion: ((Score<S.H>) -> V)? = nil
@@ -25,19 +26,23 @@ public struct CanvaClassifierView<
     @State private var suggestionsThatNeedDisambiguation: [Score<S.H>] = .init()
     @State private var showDisambiguationToast: Bool = false
     
-    @State internal var sendClearPublisher: PassthroughSubject<Void, Never> = .init()
+    internal let sendClearPublisher: PassthroughSubject<Void, Never> = .init()
+    @EnvironmentObject private var themeProvider: ZTronThemeProvider
     
     public init(
+        mediator: MSAMediator,
         trainingSet: [S.H: [Strokes]],
-        suggestionsModel: @escaping (MSAMediator) -> S,
+        pageModel: DrawingPageModel,
+        fragmentModel: DrawingFragmentModel,
+        suggestionsModel: S,
         @ViewBuilder viewForSuggestion: @escaping (Score<S.H>) -> V
     ) {
-        let mediator = self.mediator
-        self._pageModel = StateObject(wrappedValue: DrawingPageModel(mediator: mediator))
-        self._fragmentModel = StateObject(wrappedValue: DrawingFragmentModel(mediator: mediator))
-        self._suggestionsModel = StateObject(wrappedValue: suggestionsModel(mediator))
+        self._pageModel = ObservedObject(wrappedValue: pageModel)
+        self._fragmentModel = ObservedObject(wrappedValue: fragmentModel)
+        self._suggestionsModel = ObservedObject(wrappedValue: suggestionsModel)
         self.viewForSuggestion = viewForSuggestion
         self.trainingSet = trainingSet
+        self.mediator = mediator
     }
     
     public var body: some View {
@@ -45,7 +50,8 @@ public struct CanvaClassifierView<
             AutographView(
                 mediator: self.mediator,
                 fragmentModel: self.fragmentModel,
-                suggestionsModel: self.suggestionsModel
+                suggestionsModel: self.suggestionsModel,
+                theme: self.themeProvider.getTheme()
             )
             .overlay(alignment: .bottom) {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -97,8 +103,6 @@ public struct CanvaClassifierView<
             .tint(.primary)
         }
         .task {
-            self.suggestionsModel.setDelegate(SuggestionInteractionsManager(owner: self.suggestionsModel, mediator: self.mediator))
-            
             self.suggestionsModel.onSuggestionAccepted { score in
                 self.onSuggestionAcceptedAction?(score)
             }
@@ -121,10 +125,8 @@ public struct CanvaClassifierView<
         }
         .onChange(of: self.suggestionsThatNeedDisambiguation) { newSet in
             if newSet.count > 0 {
-                let feedbackGenerator = UIImpactFeedbackGenerator(style: .medium)
-                feedbackGenerator.prepare()
-                feedbackGenerator.impactOccurred()
-
+                UINotificationFeedbackGenerator.playWarning()
+                
                 DispatchQueue.main.async {
                     self.showDisambiguationToast = true
                 }
@@ -149,7 +151,7 @@ public struct CanvaClassifierView<
         var copy = self
         copy.onSuggestionAcceptedAction = { (score: Score<S.H>) in 
             if self.shouldClearOnSuggestionAccepted {
-                self.sendClearPublisher.send()
+                self.pageModel.sendClear()
             }
             
             action(score)

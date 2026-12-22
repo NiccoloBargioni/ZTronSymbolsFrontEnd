@@ -49,7 +49,7 @@ public final class SuggestionInteractionsManager: MSAInteractionsManager, @unche
         }
         
         if shouldUpdate {
-            Task(priority: .medium) {
+            Task.detached(priority: .medium) {
                 owner.updateSuggestions(for: fragmentModel.strokes) {
                     guard fragmentModel.lastAction == .strokingEnded else { return }
                     owner.onStrokeEnded()

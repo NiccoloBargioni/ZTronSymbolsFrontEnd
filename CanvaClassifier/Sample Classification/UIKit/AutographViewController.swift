@@ -2,27 +2,27 @@ import UIKit
 import Autograph
 import SwiftUI
 import ZTronObservation
+import ZTronTheme
 
 public final class AutographViewController<S: AnySuggestionModel & ObservableObject>: UIViewController, Component {
     public var id: String = "Autograph ViewController"
     
     @InteractionsManaging(setupOr: .replace, detachOr: .fail) private var interactionsManager: (any MSAInteractionsManager)? = nil
-    internal let mediator: MSAMediator
     
     private var hostedController: UIHostingController<DrawingFragment>
     
     public init(
         mediator: MSAMediator,
         fragmentModel: DrawingFragmentModel,
-        suggestionsModel: S
+        suggestionsModel: S,
+        theme: any ZTronTheme
     ) {
         self.hostedController = UIHostingController<DrawingFragment>(
-            rootView: DrawingFragment(model: fragmentModel)
+            rootView: DrawingFragment(model: fragmentModel, theme: theme)
         )
         
-        self.mediator = mediator
         super.init(nibName: nil, bundle: nil)
-        self.interactionsManager = AutographViewModel(owner: self, mediator: self.mediator)
+        self.interactionsManager = AutographViewModel(owner: self, mediator: mediator)
 
     }
     

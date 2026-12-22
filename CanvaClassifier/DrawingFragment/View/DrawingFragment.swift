@@ -1,15 +1,20 @@
 import Autograph
 import SwiftUI
+import ZTronTheme
 
 public struct DrawingFragment: View {
     @ObservedObject private var fragmentModel: DrawingFragmentModel
+    internal var didEndStroking: (() -> Void)?
+    private var backgroundColor: Color
     
-    public init(model: DrawingFragmentModel) {
+    private var theme: any ZTronTheme
+    
+    public init(model: DrawingFragmentModel, theme: any ZTronTheme = ZTronThemeProvider.default()) {
         self._fragmentModel = ObservedObject(wrappedValue: model)
+        self.theme = theme
+        self.backgroundColor = Color(self.theme.erasedToAnyTheme(), value: \.visitedMaterial)
     }
     
-    internal var didEndStroking: (() -> Void)?
-    private var backgroundColor: Color = Color(UIColor.systemBackground)
     
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -18,7 +23,7 @@ public struct DrawingFragment: View {
                 Autograph(
                     $fragmentModel.strokes,
                     isActive: self.$fragmentModel.isActive,
-                    strokeColor: Color.primary
+                    strokeColor: Color(self.theme.erasedToAnyTheme(), value: \.sunsetSky)
                 )
                     .background(self.backgroundColor)
                     .onAppear {
@@ -33,14 +38,14 @@ public struct DrawingFragment: View {
                         
                         if !isNowActive {
                             self.didEndStroking?()
-                            
+                            /*
                             for stroke in self.fragmentModel.strokes {
                                 print("[")
                                 for point in stroke {
                                     print("(x: \(point.x), y: \(point.y)),")
                                 }
                                 print("],")
-                            }
+                            }*/
                         }
                     }
                     .onChange(of: fragmentModel.strokes.count) { _ in
@@ -72,5 +77,5 @@ extension DrawingFragment {
 }
 
 #Preview {
-    DrawingFragment(model: .init(mediator: .init()))
+    DrawingFragment(model: .init())
 }
